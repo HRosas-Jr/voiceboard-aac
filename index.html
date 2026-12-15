@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoiceBoard AAC</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-icon">💬</span>
+      <h1>VoiceBoard AAC</h1>
+    </div>
+
+    <div class="top-controls">
+      <label class="speed-control" for="rate-slider">
+        Speed: <span id="rate-value">1.0x</span>
+        <input type="range" id="rate-slider" min="0.5" max="1.5" step="0.1" value="1" />
+      </label>
+      <button id="edit-mode-btn" class="btn btn-outline" type="button">Edit Board</button>
+      <button id="open-modal-btn" class="btn btn-primary" type="button">+ Add Word</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Sentence Strip -->
+    <section class="sentence-bar" aria-label="Sentence builder">
+      <div id="sentence-display" class="sentence-display">
+        <span class="placeholder">Tap buttons below to build a sentence...</span>
+      </div>
+      <div class="sentence-actions">
+        <button id="speak-sentence-btn" class="btn btn-speak" type="button">🔊 Speak</button>
+        <button id="backspace-btn" class="btn btn-outline" type="button">⌫ Undo</button>
+        <button id="clear-btn" class="btn btn-danger" type="button">Clear</button>
+      </div>
+    </section>
+
+    <!-- Search Bar + Category Filter Tabs -->
+    <section class="filter-bar">
+      <input
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="🔍 Search words or phrases..."
+        aria-label="Search AAC buttons"
+      />
+
+      <nav id="category-tabs" class="category-tabs" aria-label="Word categories">
+        <button class="tab active" data-category="All" type="button">All</button>
+        <button class="tab" data-category="Core" type="button">Core</button>
+        <button class="tab" data-category="People" type="button">People</button>
+        <button class="tab" data-category="Needs" type="button">Needs</button>
+        <button class="tab" data-category="Food" type="button">Food</button>
+        <button class="tab" data-category="Feelings" type="button">Feelings</button>
+        <button class="tab" data-category="Custom" type="button">Custom</button>
+      </nav>
+    </section>
+
+    <!-- AAC Button Grid (loaded from MySQL via JavaScript) -->
+    <section id="aac-grid" class="aac-grid" aria-live="polite"></section>
+  </main>
+
+  <!-- Add Custom Button Modal -->
+  <div id="add-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Add New AAC Button</h2>
+        <button id="close-modal-btn" class="icon-close" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <form id="add-button-form">
+        <div class="form-group">
+          <label for="input-label">Button Word *</label>
+          <input type="text" id="input-label" placeholder="e.g., Pizza" required maxlength="100" />
+        </div>
+
+        <div class="form-group">
+          <label for="input-spoken">Spoken Phrase (optional)</label>
+          <input type="text" id="input-spoken" placeholder="e.g., I want pizza (defaults to button word)" maxlength="255" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="input-category">Category</label>
+            <select id="input-category">
+              <option value="Custom">Custom</option>
+              <option value="Core">Core</option>
+              <option value="People">People</option>
+              <option value="Needs">Needs</option>
+              <option value="Food">Food</option>
+              <option value="Feelings">Feelings</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="input-emoji">Emoji</label>
+            <input type="text" id="input-emoji" value="💬" maxlength="10" />
+          </div>
+
+          <div class="form-group">
+            <label for="input-color">Color</label>
+            <input type="color" id="input-color" value="#3b82f6" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Save Button to Database</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="status-toast" class="toast hidden" role="status"></div>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
